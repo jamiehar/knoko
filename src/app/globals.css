@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: var(--font-jakarta, 'Plus Jakarta Sans', system-ui, sans-serif);
+  --font-accent: var(--font-caveat, 'Caveat', cursive);
+
+  /* Base palette */
+  --color-cream: #FAF7F2;
+  --color-beige: #F0E8DA;
+  --color-sand: #E8DDD0;
+  --color-dusty-pink: #F0D9D9;
+  --color-sage: #D4DDD1;
+  --color-stone: #E5E5E0;
+
+  /* Accents */
+  --color-tomato: #E8442A;
+  --color-butter: #F5D93C;
+  --color-persimmon: #F07832;
+  --color-sky-blue: #87C4DC;
+  --color-matcha: #8BAF7E;
+
+  /* Kakao brand — keep */
+  --color-kakao: #FEE500;
+  --color-kakao-fg: #391B1B;
+
+  /* Ink scale */
+  --color-ink: #1A1714;
+  --color-muted: #7A6E65;
+  --color-ghost: #B5ADA6;
+
+  /* Easing */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Named animations */
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-fade-up: fade-up 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-up: slide-up 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-wiggle: wiggle 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-6px) rotate(0.5deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(-8deg); }
+  75%       { transform: rotate(8deg); }
+}
+
+/* ─── Editorial card rotations ──────────────────────────── */
+/* Applied via .editorial-grid parent in PlaceList */
+
+.editorial-grid > *:nth-child(4n+1) { --card-rest-rotate: -1deg; }
+.editorial-grid > *:nth-child(4n+2) { --card-rest-rotate: 0.5deg; }
+.editorial-grid > *:nth-child(4n+3) { --card-rest-rotate: 1.5deg; }
+.editorial-grid > *:nth-child(4n+4) { --card-rest-rotate: -0.5deg; }
+
+/* ─── Film grain overlay ─────────────────────────────────── */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ─── Place card — sticker base + hover ─────────────────── */
+
+.place-card {
+  --card-rest-rotate: 0deg;
+  box-shadow: 0 0 0 3px white, 0 2px 12px rgba(26, 23, 20, 0.07);
+  transform: rotate(var(--card-rest-rotate));
+  transition:
+    transform 250ms var(--ease-spring),
+    box-shadow 250ms ease,
+    background-color 150ms ease;
+}
+
+.place-card:hover {
+  transform: translateY(-6px) rotate(calc(var(--card-rest-rotate) + 0.5deg)) scale(1.02);
+  box-shadow: 0 0 0 3px white, 0 16px 40px rgba(26, 23, 20, 0.14);
+  background-color: var(--color-cream);
+}
+
+/* ─── Utilities ─────────────────────────────────────────── */
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Map info panel animation ──────────────────────────── */
+
+.map-panel-enter {
+  animation: slide-up 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
